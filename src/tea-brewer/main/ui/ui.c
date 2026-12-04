@@ -23,16 +23,6 @@ lv_obj_t * ui____initial_actions0;
 static bool motor_waiting_for_home = false;
 static int32_t motor_pending_position = -1;
 
-// Tea names array
-static const char* tea_names[MAX_TEA_TYPES] = {
-    "Green Tea",
-    "Black Tea",
-    "Herbal Tea",
-    "Fruit Tea",
-    "White Tea",
-    "Functional Tea"
-};
-
 // Tea colors (RGB hex values)
 const uint32_t tea_colors[MAX_TEA_TYPES] = {
     0x92A202,  // Green Tea
@@ -140,7 +130,7 @@ void update_tea_screen_label(void)
 {
     extern lv_obj_t * ui_TeaName;
     if (ui_TeaName && current_tea_index < MAX_TEA_TYPES) {
-        lv_label_set_text(ui_TeaName, tea_names[current_tea_index]);
+        lv_label_set_text(ui_TeaName, settings_get_tea_name(current_tea_index));
     }
 }
 
