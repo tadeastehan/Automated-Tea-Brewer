@@ -27,7 +27,7 @@ Once connected to your WiFi network, access the dashboard via:
 ## Features
 
 ### Current Temperature
-- **Real-time temperature display** with glowing effect
+- **Real-time temperature display**
 - **Motor status indicators**:
   - Connection status (Connected/Disconnected)
   - Homing status (Homed/Not Homed)
@@ -65,10 +65,10 @@ Once connected to your WiFi network, access the dashboard via:
 - **Go to Idle Position** - Move motor to the saved idle position
 
 ### Reset WiFi
-- **Reset WiFi button** (top-right corner)
+- **Reset WiFi** sits in the Settings card, with a confirmation dialog
 - Clears saved WiFi credentials
 - Restarts device in AP mode for reconfiguration
-- Confirmation dialog to prevent accidental resets
+- Add `?demo=1` to the dashboard URL to hide Settings for a cleaner view
 
 ## Technical Details
 
