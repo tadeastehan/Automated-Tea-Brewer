@@ -61,3 +61,7 @@ void settings_set_tea_temperature_no_save(uint8_t tea_index, uint8_t temperature
 void settings_set_tea_infusion_time_no_save(uint8_t tea_index, uint16_t seconds);
 void settings_flush_tea_params(void);  // Force write tea parameters to NVS
 
+/* Preset names are stored apart from sys_param_t so older saved settings still load. */
+const char *settings_get_tea_name(uint8_t tea_index);
+void settings_set_tea_name(uint8_t tea_index, const char *name);
+

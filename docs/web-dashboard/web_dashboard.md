@@ -1,6 +1,6 @@
 # Tea Brewer Web Dashboard
 
-The Tea Brewer includes a web-based dashboard that provides remote control and monitoring capabilities over WiFi. The dashboard mirrors the functionality of the physical LVGL display, allowing you to brew tea from any device on your network.
+The Tea Brewer includes a phone-width web app for brewing on the same Wi-Fi network. It is one page with three tabs: Presets, Control, and Settings. Save it to the home screen and it opens like an app.
 
 ## Accessing the Dashboard
 
@@ -24,51 +24,30 @@ Once connected to your WiFi network, access the dashboard via:
 
 ![Tea Brewer Dashboard](dashboard_screenshot.png)
 
+## Add to Home Screen
+
+- **iPhone**: open `http://teabrewer.local` in Safari, then Share → Add to Home Screen. The icon is labeled Tea Brewer.
+- **Android**: Chrome menu → Add to Home screen. The page includes a manifest, icons, and a service worker. iOS can save the local address directly. Android’s automatic install prompt also expects a secure page, so on the brewer’s own address use the browser menu.
+
+`?demo=1` hides the Wi-Fi reset block.
+
 ## Features
 
-### Current Temperature
-- **Real-time temperature display**
-- **Motor status indicators**:
-  - Connection status (Connected/Disconnected)
-  - Homing status (Homed/Not Homed)
-  - Current position percentage
+### Presets
+- **Six teas**, each with a name, temperature (75–100°C), and steep time
+- **Save preset** stores the name on the brewer, separate from the older settings block, and stores temperature and steep time with the rest of the tea settings
+- **Brew this** starts that cup and opens Control
 
-### Brew Status
-- **Current state**: Idle, Brewing, Infusing, Teabag Dropoff, or Scheduled
-- **Current tea type** being brewed
-- **Progress bar** during active brewing (shows percentage complete)
-
-### Select Tea Type
-- **6 tea types** with color-coded buttons:
-  - Green Tea
-  - Black Tea
-  - Herbal Tea
-  - Fruit Tea
-  - White Tea
-  - Functional Tea
-- **Temperature setting** (75°C - 100°C in 5° increments)
-- **Infusion time** configuration (minutes and seconds)
-- **Save Tea Settings** button to persist changes
-
-### Brew Controls
-- **Start Brewing** - Begin brewing with the selected tea type
-- **Stop** - Emergency stop during brewing
-
-### Schedule Brew
-- **Set time** (hour and minute) for scheduled brewing
-- **Target temperature** for pre-heating
-- **Set Schedule** / **Cancel Schedule** buttons
-- Visual indicator showing scheduled time
+### Control
+- **Temperature**, brew state, and the current tea
+- **Progress** while a brew is running
+- **Temperature trend** drawn from readings while the page is open
+- **Start** and **Stop**
+- **Schedule** a brew for a time of day
 
 ### Settings
-- **Idle Position** - Set and save the motor's idle/rest position
-- **Go to Idle Position** - Move motor to the saved idle position
-
-### Reset WiFi
-- **Reset WiFi** sits in the Settings card, with a confirmation dialog
-- Clears saved WiFi credentials
-- Restarts device in AP mode for reconfiguration
-- Add `?demo=1` to the dashboard URL to hide Settings for a cleaner view
+- **Idle position** — where the arm rests, and a control to move it there
+- **Reset WiFi** — confirmation, then the brewer restarts into setup
 
 ## Technical Details
 
@@ -76,10 +55,13 @@ Once connected to your WiFi network, access the dashboard via:
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/` | GET | Dashboard HTML page |
+| `/` | GET | Web app HTML page |
+| `/manifest.webmanifest` | GET | Home-screen manifest |
+| `/icon-192.png`, `/icon-512.png` | GET | Home-screen icons |
+| `/sw.js` | GET | Service worker (does not cache the page) |
 | `/api/status` | GET | Current system status (JSON) |
-| `/api/tea/:index` | GET | Get tea settings for index 0-5 |
-| `/api/tea/:index` | POST | Save tea settings |
+| `/api/tea/:index` | GET | Tea name, color, temperature, and steep time |
+| `/api/tea/:index` | POST | Save name, temperature, and steep time |
 | `/api/brew` | POST | Start brewing |
 | `/api/brew/stop` | POST | Stop brewing |
 | `/api/schedule` | POST | Set scheduled brew |
@@ -109,12 +91,12 @@ The dashboard provides visual feedback through toast notifications:
 
 | Action | Message | Type |
 |--------|---------|------|
-| Save tea settings | "Tea settings saved!" | Success |
-| Start brew | "Brewing started!" | Success |
+| Save preset | "Preset saved" | Success |
+| Start brew | "Brewing …" | Success |
 | Stop brew | "Brewing stopped" | Warning |
-| Set schedule | "Schedule set for HH:MM" | Success |
+| Set schedule | "Scheduled for HH:MM" | Success |
 | Cancel schedule | "Schedule cancelled" | Warning |
-| Save idle position | "Idle position saved!" | Success |
-| Go to idle | "Moving to idle position..." | Info |
-| Reset WiFi | "Resetting WiFi..." | Warning |
-| Any failure | "Failed to..." | Error |
+| Save idle position | "Idle position saved" | Success |
+| Go to idle | "Moving to idle" | Info |
+| Reset WiFi | "Resetting Wi-Fi" | Warning |
+| Any failure | "Could not …" | Error |
